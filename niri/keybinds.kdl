@@ -1,0 +1,121 @@
+binds {
+  Mod+Shift+Slash { show-hotkey-overlay; }
+  Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+  
+  // Start apps
+  Mod+Return hotkey-overlay-title="Open a Terminal"             { spawn-sh "$TERM_APP"; }
+  Mod+E hotkey-overlay-title="Open default file manager"        { spawn-sh "$FILE_APP"; }
+  Mod+B hotkey-overlay-title="Open default browser"             { spawn-sh "xdg-open https://"; }
+  Mod+P repeat=false                                            { spawn-sh "pkill nwg-displays || true; sleep 0.2; nwg-displays"; }
+  Ctrl+Shift+Escape hotkey-overlay-title="Open System monitor"  { spawn-sh "$TERM_APP btop"; }
+
+  // Window / Column Navigation
+  Mod+O repeat=false { toggle-overview; }
+  Mod+Q { close-window; }
+  Mod+Left  { focus-column-left; }
+  Mod+Down  { focus-window-down; }
+  Mod+Up    { focus-window-up; }
+  Mod+Right { focus-column-right; }
+  Mod+H     { focus-column-left; }
+  Mod+J     { focus-window-down; }
+  Mod+K     { focus-window-up; }
+  Mod+L     { focus-column-right; }
+  
+  Mod+Shift+H { move-column-left; }
+  Mod+Shift+J { move-window-down; }
+  Mod+Shift+K { move-window-up; }
+  Mod+Shift+L { move-column-right; }
+  
+  Mod+Home      { focus-column-first; }
+  Mod+End       { focus-column-last; }
+  Mod+Shift+Home { move-column-to-first; }
+  Mod+Shift+End  { move-column-to-last; }
+  
+  // Workspaces Navigation & Workspace Custom Scripts
+  Mod+Page_Down { focus-workspace-down; }
+  Mod+Page_Up   { focus-workspace-up; }
+  
+  Mod+Shift+Page_Down { move-column-to-workspace-down; }
+  Mod+Shift+Page_Up   { move-column-to-workspace-up; }
+  Mod+Shift+U         { move-column-to-workspace-down; }
+  Mod+Shift+I         { move-column-to-workspace-up; }
+  
+  Mod+1 { spawn "~/.config/niri/script/toggle_workspace.sh" "1"; }
+  Mod+2 { spawn "~/.config/niri/script/toggle_workspace.sh" "2"; }
+  Mod+3 { spawn "~/.config/niri/script/toggle_workspace.sh" "3"; }
+  Mod+4 { spawn "~/.config/niri/script/toggle_workspace.sh" "4"; }
+  Mod+5 { spawn "~/.config/niri/script/toggle_workspace.sh" "5"; }
+  Mod+6 { spawn "~/.config/niri/script/toggle_workspace.sh" "6"; }
+  Mod+7 { spawn "~/.config/niri/script/toggle_workspace.sh" "7"; }
+  Mod+8 { spawn "~/.config/niri/script/toggle_workspace.sh" "8"; }
+  Mod+9 { spawn "~/.config/niri/script/toggle_workspace.sh" "9"; }
+  
+  Mod+Shift+1 { move-column-to-workspace 1; }
+  Mod+Shift+2 { move-column-to-workspace 2; }
+  Mod+Shift+3 { move-column-to-workspace 3; }
+  Mod+Shift+4 { move-column-to-workspace 4; }
+  Mod+Shift+5 { move-column-to-workspace 5; }
+  Mod+Shift+6 { move-column-to-workspace 6; }
+  Mod+Shift+7 { move-column-to-workspace 7; }
+  Mod+Shift+8 { move-column-to-workspace 8; }
+  Mod+Shift+9 { move-column-to-workspace 9; }
+  
+  // Mouse Wheel & Trackpad
+  Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+  Mod+WheelScrollUp cooldown-ms=150   { focus-workspace-up; }
+  Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+  Mod+Ctrl+WheelScrollUp cooldown-ms=150   { move-column-to-workspace-up; }
+  Mod+WheelScrollRight { focus-column-right; }
+  Mod+WheelScrollLeft  { focus-column-left; }
+  Mod+Ctrl+WheelScrollRight { move-column-right; }
+  Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+  
+  Mod+Shift+WheelScrollDown      { focus-column-right; }
+  Mod+Shift+WheelScrollUp        { focus-column-left; }
+  Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+  Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+  
+  // Layout Adjustments (Columns, Windows, Tabs)
+  Mod+BracketLeft  { consume-or-expel-window-left; }
+  Mod+BracketRight { consume-or-expel-window-right; }
+  Mod+Comma        { consume-window-into-column; }
+  Mod+Period       { expel-window-from-column; }
+  
+  Mod+R       { switch-preset-column-width; }
+  Mod+Shift+R { switch-preset-window-height; }
+  Mod+Ctrl+R  { reset-window-height; }
+  
+  Mod+F       { maximize-column; }
+  Mod+Shift+F { fullscreen-window; }
+  Mod+Grave   { maximize-column; }
+  Mod+Ctrl+F  { expand-column-to-available-width; }
+  Mod+C       { center-column; }
+  Mod+Ctrl+C  { center-visible-columns; }
+  
+  Mod+Minus { set-column-width "-10%"; }
+  Mod+Equal { set-column-width "+10%"; }
+  Mod+Shift+Minus { set-window-height "-10%"; }
+  Mod+Shift+Equal { set-window-height "+10%"; }
+  
+  // Floating Layout
+  Mod+space   { toggle-window-floating; }
+  Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+  
+  // Tabbed Display
+  Mod+g { toggle-column-tabbed-display; }
+
+  // Screenshots
+  Print       { spawn-sh "grim - | wl-copy"; }
+  Shift+Print { spawn-sh "grim - | satty --filename -"; }
+  //Ctrl+Print  { spawn-sh "grim -g \"$(slurp -o)\" - | wl-copy"; }
+  Ctrl+Print  { spawn-sh "grim /tmp/fs.png && convert /tmp/fs.png -crop \"$(slurp -f '%wx%h+%x+%y')\" png:- | wl-copy; rm /tmp/fs.png"; }
+
+  // System Session
+  Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+  Mod+Shift+E     { quit; }
+  Ctrl+Alt+Delete { quit; }
+  Mod+Shift+P     { power-off-monitors; }
+
+  // Screen mirroring
+  Mod+Shift+M repeat=false { spawn "~/.config/niri/script/mirror.sh"; }
+}

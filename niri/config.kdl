@@ -1,0 +1,19 @@
+environment {
+  "TERM_APP" "kitty"
+  "FILE_APP" "thunar"
+}
+
+include "monitor.kdl"
+include "input.kdl"
+include "custom.kdl"
+include "./noctalia/autostart.kdl"
+include "keybinds.kdl"
+include "./noctalia/keybinds.kdl"
+include "startupApps.kdl"
+include "ENVariables.kdl"
+
+hotkey-overlay {
+  skip-at-startup
+}
+prefer-no-csd //disable title bar
+
