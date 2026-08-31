@@ -1,0 +1,36 @@
+binds {
+    // Noctalia Shell Standard & Features
+    Mod+F1        { spawn-sh "qs -c noctalia-shell ipc call plugin:keybind-cheatsheet toggle"; }
+    Mod+I         { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
+    Mod+W         { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+Escape    { spawn-sh "qs -c noctalia-shell ipc call powerProfile cycle"; }
+    Mod+Alt+E     { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
+    Mod+Ctrl+S    { spawn-sh "qs -c noctalia-shell ipc call launcher windows"; }
+    Mod+V         { spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"; }
+    Mod+N         { spawn-sh "qs -c noctalia-shell ipc call nightLight toggle"; }
+    Mod+X         { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
+    Mod+Shift+N   { spawn-sh "qs -c noctalia-shell ipc call notifications toggleHistory"; }
+
+    // UserScripts / Wallpaper
+    Mod+Shift+W   { spawn-sh "qs -c noctalia-shell ipc call wallpaper toggle"; }
+    Ctrl+Alt+W    { spawn-sh "qs -c noctalia-shell ipc call wallpaper random"; }
+
+    // Hardware / Audio Controls
+    XF86AudioRaiseVolume allow-when-locked=true    { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
+    XF86AudioLowerVolume allow-when-locked=true    { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
+    Alt+XF86AudioRaiseVolume                       { spawn-sh "qs -c noctalia-shell ipc call volume increaseInput"; }
+    Alt+XF86AudioLowerVolume                       { spawn-sh "qs -c noctalia-shell ipc call volume decreaseInput"; }
+    XF86AudioMicMute                               { spawn-sh "qs -c noctalia-shell ipc call volume muteInput"; }
+    XF86AudioMute                                  { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+
+    // Brightness
+    XF86MonBrightnessUp allow-when-locked=true     { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
+    XF86MonBrightnessDown allow-when-locked=true   { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+
+
+    // Media Controls
+    XF86AudioPlay              { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
+    XF86AudioPause             { spawn-sh "qs -c noctalia-shell ipc call media pause"; }
+    XF86AudioNext              { spawn-sh "qs -c noctalia-shell ipc call media next"; }
+    XF86AudioPrev              { spawn-sh "qs -c noctalia-shell ipc call media previous"; }
+}

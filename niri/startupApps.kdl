@@ -1,12 +1,12 @@
 spawn-at-startup "setxkbmap us -variant colemak"
 
-spawn-sh-at-startup "fcitx5 -d"
+spawn-sh-at-startup "/usr/bin/fcitx5"
 
 spawn-sh-at-startup "sleep 3 && easyeffects --gapplication-service"
 
-spawn-sh-at-startup "sleep 3 && discord-ptb"
+spawn-sh-at-startup "sleep 1 && discord-ptb"
 spawn-sh-at-startup "Telegram -autostart"
 spawn-sh-at-startup "kdeconnectd"
-spawn-sh-at-startup "localsend"
+spawn-sh-at-startup "localsend --hidden"
 
 spawn-sh-at-startup "fd kitty-quick-term /tmp | xargs -I {} rm {}"

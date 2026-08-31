@@ -1,6 +1,5 @@
 binds {
   Mod+Shift+Slash { show-hotkey-overlay; }
-  Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
   
   // Start apps
   Mod+Return hotkey-overlay-title="Open a Terminal"             { spawn-sh "$TERM_APP"; }
@@ -9,22 +8,29 @@ binds {
   Mod+P repeat=false                                            { spawn-sh "pkill nwg-displays || true; sleep 0.2; nwg-displays"; }
   Ctrl+Shift+Escape hotkey-overlay-title="Open System monitor"  { spawn-sh "$TERM_APP btop"; }
 
+  // Restart Fcitx5
+  Mod+Alt+Space hotkey-overlay-title="Restart Fcitx5"    { spawn-sh "pkill fcitx5; fcitx5 -d"; }
+
   // Window / Column Navigation
   Mod+O repeat=false { toggle-overview; }
   Mod+Q { close-window; }
   Mod+Left  { focus-column-left; }
-  Mod+Down  { focus-window-down; }
-  Mod+Up    { focus-window-up; }
   Mod+Right { focus-column-right; }
+  Mod+Up    { focus-workspace-up; }
+  Mod+Down  { focus-workspace-down; }
   Mod+H     { focus-column-left; }
-  Mod+J     { focus-window-down; }
-  Mod+K     { focus-window-up; }
   Mod+L     { focus-column-right; }
+  Mod+K     { focus-window-up; }
+  Mod+J     { focus-workspace-down; }
   
-  Mod+Shift+H { move-column-left; }
-  Mod+Shift+J { move-window-down; }
-  Mod+Shift+K { move-window-up; }
-  Mod+Shift+L { move-column-right; }
+  Mod+Shift+Left    { move-column-left; }
+  Mod+Shift+Right   { move-column-right; }
+  Mod+Shift+Up      { move-window-to-workspace-up; }
+  Mod+Shift+Down    { move-window-to-workspace-down; }
+  Mod+Shift+H       { move-column-left; }
+  Mod+Shift+L       { move-column-right; }
+  Mod+Shift+K       { move-window-to-workspace-up; }
+  Mod+Shift+J       { move-window-to-workspace-down; }
   
   Mod+Home      { focus-column-first; }
   Mod+End       { focus-column-last; }

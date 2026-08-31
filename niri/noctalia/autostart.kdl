@@ -1,1 +1,2 @@
-spawn-sh-at-startup "qs -c noctalia-shell"
+// Noctalia v5 native shell
+spawn-at-startup "noctalia"

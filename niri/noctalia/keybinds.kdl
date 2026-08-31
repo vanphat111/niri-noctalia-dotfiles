@@ -1,36 +1,41 @@
 binds {
-    // Noctalia Shell Standard & Features
-    Mod+F1        { spawn-sh "qs -c noctalia-shell ipc call plugin:keybind-cheatsheet toggle"; }
-    Mod+I         { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
-    Mod+W         { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
-    Mod+Escape    { spawn-sh "qs -c noctalia-shell ipc call powerProfile cycle"; }
-    Mod+Alt+E     { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
-    Mod+Ctrl+S    { spawn-sh "qs -c noctalia-shell ipc call launcher windows"; }
-    Mod+V         { spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"; }
-    Mod+N         { spawn-sh "qs -c noctalia-shell ipc call nightLight toggle"; }
-    Mod+X         { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
-    Mod+Shift+N   { spawn-sh "qs -c noctalia-shell ipc call notifications toggleHistory"; }
+    // Noctalia v5
+    Mod+I       { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+W       { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Escape  { spawn-sh "noctalia msg power-cycle"; }
+    Mod+Alt+E   { spawn-sh "noctalia msg panel-toggle launcher /emo "; }
 
-    // UserScripts / Wallpaper
-    Mod+Shift+W   { spawn-sh "qs -c noctalia-shell ipc call wallpaper toggle"; }
-    Ctrl+Alt+W    { spawn-sh "qs -c noctalia-shell ipc call wallpaper random"; }
+    // Thay launcher windows của v4 bằng window switcher native của Noctalia v5.
+    Mod+Ctrl+S  { spawn-sh "noctalia msg window-switcher"; }
 
-    // Hardware / Audio Controls
-    XF86AudioRaiseVolume allow-when-locked=true    { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
-    XF86AudioLowerVolume allow-when-locked=true    { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
-    Alt+XF86AudioRaiseVolume                       { spawn-sh "qs -c noctalia-shell ipc call volume increaseInput"; }
-    Alt+XF86AudioLowerVolume                       { spawn-sh "qs -c noctalia-shell ipc call volume decreaseInput"; }
-    XF86AudioMicMute                               { spawn-sh "qs -c noctalia-shell ipc call volume muteInput"; }
-    XF86AudioMute                                  { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+    Mod+V       { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+N       { spawn-sh "noctalia msg nightlight-toggle"; }
+    Mod+X       { spawn-sh "noctalia msg panel-toggle session"; }
+
+    // History notification nằm trong Control Center ở v5.
+    Mod+Shift+N { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+
+    // Wallpaper
+    Mod+Shift+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Ctrl+Alt+W  { spawn-sh "noctalia msg wallpaper-random"; }
+
+    // Audio output
+    XF86AudioRaiseVolume allow-when-locked=true  { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true  { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute                                { spawn-sh "noctalia msg volume-mute"; }
+
+    // Microphone
+    Alt+XF86AudioRaiseVolume { spawn-sh "noctalia msg mic-volume-up"; }
+    Alt+XF86AudioLowerVolume { spawn-sh "noctalia msg mic-volume-down"; }
+    XF86AudioMicMute         { spawn-sh "noctalia msg mic-mute"; }
 
     // Brightness
-    XF86MonBrightnessUp allow-when-locked=true     { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
-    XF86MonBrightnessDown allow-when-locked=true   { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+    XF86MonBrightnessUp allow-when-locked=true   { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
-
-    // Media Controls
-    XF86AudioPlay              { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
-    XF86AudioPause             { spawn-sh "qs -c noctalia-shell ipc call media pause"; }
-    XF86AudioNext              { spawn-sh "qs -c noctalia-shell ipc call media next"; }
-    XF86AudioPrev              { spawn-sh "qs -c noctalia-shell ipc call media previous"; }
+    // Media / MPRIS
+    XF86AudioPlay  { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause { spawn-sh "noctalia msg media pause"; }
+    XF86AudioNext  { spawn-sh "noctalia msg media next"; }
+    XF86AudioPrev  { spawn-sh "noctalia msg media previous"; }
 }
