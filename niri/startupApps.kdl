@@ -1,4 +1,4 @@
-spawn-at-startup "setxkbmap us -variant colemak"
+//spawn-at-startup "setxkbmap us -variant colemak"
 
 spawn-sh-at-startup "/usr/bin/fcitx5"
 
